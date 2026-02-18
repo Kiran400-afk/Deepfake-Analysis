@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deepfake Analysis Platform</title>
+    <meta name="description" content="Deploy-ready deepfake analysis frontend with live camera view and neural analysis overlay." />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">Deepfake Analysis Platform</p>
+        <h1>Camera-first deepfake detection with neural analysis overlay</h1>
+        <p class="subtitle">
+          Prioritize live face inspection with an always-visible camera stream, synthetic artifact heat map,
+          and real-time neural confidence signals.
+        </p>
+      </header>
+
+      <main class="camera-grid">
+        <section class="card camera-panel">
+          <div class="panel-title-row">
+            <h2>Live camera view (primary)</h2>
+            <span class="panel-tag">Neural Network Active</span>
+          </div>
+
+          <div class="viewer">
+            <video id="camera" autoplay muted playsinline></video>
+            <canvas id="overlay"></canvas>
+            <div id="camera-status" class="camera-status">Initializing camera…</div>
+            <div class="face-box"></div>
+            <div class="scan-line"></div>
+          </div>
+
+          <div class="camera-metrics">
+            <article>
+              <p class="metric-label">Face lock</p>
+              <p id="face-lock" class="metric-value">Searching…</p>
+            </article>
+            <article>
+              <p class="metric-label">Neural confidence</p>
+              <p id="nn-confidence" class="metric-value">--%</p>
+            </article>
+            <article>
+              <p class="metric-label">Frame anomaly score</p>
+              <p id="anomaly" class="metric-value">--</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="stack">
+          <section class="card controls">
+            <h2>Analysis controls</h2>
+
+            <label>
+              Media profile
+              <select id="media"></select>
+            </label>
+
+            <label>
+              Scan mode
+              <select id="mode">
+                <option>Real-time</option>
+                <option>Forensic</option>
+                <option>Batch validation</option>
+              </select>
+            </label>
+
+            <label>
+              Simulated risk outcome
+              <select id="risk">
+                <option>Low</option>
+                <option selected>Moderate</option>
+                <option>High</option>
+              </select>
+            </label>
+
+            <button type="button" id="analyze">Refresh neural inference</button>
+          </section>
+
+          <section class="card report">
+            <div class="report-header">
+              <h2>Detection report</h2>
+              <span id="risk-pill" class="pill risk-moderate">Moderate Risk</span>
+            </div>
+
+            <div class="metrics">
+              <article>
+                <p class="metric-label">Model confidence</p>
+                <p id="confidence" class="metric-value">68%</p>
+              </article>
+              <article>
+                <p class="metric-label">Scan mode</p>
+                <p id="scan-mode" class="metric-value">Real-time</p>
+              </article>
+              <article>
+                <p class="metric-label">Asset</p>
+                <p id="asset" class="metric-value truncate"></p>
+              </article>
+            </div>
+
+            <h3>Primary indicators</h3>
+            <ul id="indicators"></ul>
+
+            <h3>Recommended action</h3>
+            <p id="recommendation" class="recommendation"></p>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

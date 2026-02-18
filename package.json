@@ -1,0 +1,11 @@
+{
+  "name": "deepfake-analysis-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "python3 backend/server.py",
+    "start": "python3 backend/server.py",
+    "build": "echo 'Static frontend - no build step required'",
+    "preview": "python3 backend/server.py"
+  }
+}
